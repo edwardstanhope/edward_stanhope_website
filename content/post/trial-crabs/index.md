@@ -17,7 +17,7 @@ categories:
 date: 2026-12-27
 lastmod: 2026-12-27
 featured: false
-draft: true
+draft: false
 image:
   caption: "A lighthouse beam shines across the words 'the BEACON Blog: Does your trial have methodological CRABS? Control group, Randomisation, Allocation concealment, Blinding, Sample size', with a crab on the shore. Original illustration by Edward N. Stanhope for the BEACON Blog."
   focal_point: ""
