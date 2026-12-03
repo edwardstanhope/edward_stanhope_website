@@ -110,6 +110,13 @@ projects: []
 .ctl-row{grid-template-columns:7.5em minmax(0,1fr) 5.2em}
 @media(max-width:600px){.ctl-row{grid-template-columns:5.8em minmax(0,1fr) 4.6em}}
 .beacon .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.sim-presets button strong{margin-right:.15em}
+.cr-panel{padding:2px 0}
+.cr-count{margin:0 0 8px!important;font-size:1.05em;color:var(--b-navy)}
+.cr-dots{display:flex;gap:10px;margin:0 0 10px}
+.cr-dot{display:block;width:26px;height:26px;border-radius:50%;border:2.5px solid var(--b-teal);background:#fff}
+.cr-dot.on{background:var(--b-teal)}
+.cr-what,.cr-ex{margin:0 0 6px!important;font-size:.95em}
 </style>
 
 <div class="beacon">
@@ -120,10 +127,6 @@ There are five of them, and they spell CRABS: **C**ontrol group, **R**andomisati
 
 In the REACT trial, 277 people who had finished chemotherapy were randomised to high-intensity or lower-intensity exercise, or to a wait-list control <a class="cite" href="#r1">[1]</a>. An independent research assistant generated the stratified sequence, which was concealed from clinical and research staff, fitness was tested by blinded assessors, and recruitment almost exactly matched the 280 the sample size calculation required <a class="cite" href="#r1">[1]</a>. So that's what having crabs looks like, and for once it's something to be proud of.
 
-<div class="b-box b-caveat" role="note" aria-label="A note on blinding">
-<span class="b-label">A note on blinding</span>
-<p><em>The one itch no exercise trial can scratch is blinding participants, because people always know whether they are exercising.</em></p>
-</div>
 
 <figure class="b-fig1">
 <img src="figure1-crabs.png" alt="Lighthouse beam lighting a crab above five panels: control group, randomisation, allocation concealment, blinding, sample size" width="1200" height="613" loading="lazy">
@@ -174,6 +177,11 @@ Each answers a different question, so the choice should be carefully considered 
 
 People with cancer may also be aware that they have been assigned to the control group, and some start exercising anyway, known as contamination, which narrows the difference between groups further. Offering the control group something of value can reduce this risk. A systematic review of 40 exercise oncology randomised trials found contamination in 7.1% of trials that offered the control group the exercise programme or exercise advice once the trial ended, and in none of the five trials that also offered something during the trial, such as education sessions or telephone contact <a class="cite" href="#r5">[5]</a>. Others in the control group may be disappointed and drop out, which reduces the sample size and can leave the remaining groups less comparable than randomisation made them, although drop-out was also lower when controls were offered something during and after the trial <a class="cite" href="#r5">[5]</a>.
 
+<div class="b-box b-caveat" role="note" aria-label="More on control groups">
+<span class="b-label">More on control groups</span>
+<p>A future post on the BEACON Blog will explore control groups in greater depth, including how to choose between usual care, wait-list, attention and active comparators, and how to limit contamination.</p>
+</div>
+
 ## R and A: let chance decide, and keep it secret
 
 In a randomised trial, chance decides which group each participant joins, not the researcher, the clinician or the participant themselves. This matters because it prevents bias, so that the groups being compared don't differ in any systematic way at the start of the trial <a class="cite" href="#r6">[6]</a>. Even with the best intentions, a researcher or clinician choosing who receives the exercise intervention might pick people who seem fitter or more motivated, and participants choosing for themselves might sort themselves the same way, because those most motivated to be active are more likely to choose the exercise intervention. Either way, the intervention would then look better than it really is.
@@ -219,25 +227,26 @@ Chance imbalance can be planned for at the design stage. Restricted methods such
 <figcaption id="sim-cap"><strong>Figure 3.</strong> Chance imbalance under simple and stratified block randomisation. The default of 60 participants reflects the median size of randomised trials in one review of physical activity and pain in people with cancer <a class="cite" href="#r9">[9]</a>; all other values are illustrative. Stratified blocks here use blocks of four within each level of chemotherapy. The block size is kept fixed for clarity, although real trials often vary it. Original interactive by Edward N. Stanhope for the BEACON Blog.</figcaption>
 </figure>
 
-<div class="b-box b-caveat" role="note" aria-label="More on randomisation">
-<span class="b-label">More on randomisation</span>
-<p>A future post on the BEACON Blog will explore randomisation strategies in greater depth, including simple, block, stratified, stratified block and minimisation methods, with examples from exercise oncology trials.</p>
-</div>
 
-Any randomisation strategy only works if the allocation sequence also stays concealed. Allocation concealment means no one recruiting participants can know or predict the next allocation. Allocating by clinic day, alternating, or keeping the list in an open spreadsheet all let a recruiter steer people, consciously or not. Concealment happens before anyone is allocated, so unlike blinding, it is possible even when the programme itself can't be hidden.
+Any randomisation strategy only works if the allocation sequence also stays concealed. Allocation concealment means no one recruiting participants can know or predict the next allocation. Allocating by clinic day, alternating, or keeping the list in an open spreadsheet all let a recruiter steer people, consciously or not, toward a particular arm. Concealment happens before anyone is allocated, so unlike blinding, it is possible even when the programme itself can't be hidden.
 
-In a landmark study of 250 trials from 33 meta-analyses, odds ratios were exaggerated by 41% on average in trials with inadequate concealment <a class="cite" href="#r11">[11]</a>. In exercise trials the recruiter often delivers the programme too, so a secure central or web-based system with varied block sizes keeps chance in charge.
+In a landmark study of 250 trials from 33 meta-analyses, odds ratios were exaggerated by 41% on average in trials with inadequate concealment <a class="cite" href="#r11">[11]</a>. In some exercise trials, the person who recruits participants may also deliver the exercise intervention, so a secure central or web-based randomisation system, ideally with varied block sizes, helps keep each allocation hidden until the participant is enrolled.
 
 <section class="b-box b-methods" aria-labelledby="ml1">
 <span class="b-label">Methods lens</span>
 <h3 id="ml1">Generating the allocation sequence: chance, not choice</h3>
 <dl>
 <dt>The principle</dt><dd>Allocation should be decided by an unpredictable random process. Restricted methods such as blocking and stratification can balance group sizes and key prognostic factors, at the cost of some predictability.</dd>
-<dt>Why it matters here</dt><dd>Many exercise oncology trials are small <a class="cite" href="#r9">[9]</a>, and prognostic factors such as treatment phase strongly affect outcomes like fatigue and fitness. Chance imbalance is a real risk, and so is guessing allocations in open-label trials.</dd>
+<dt>Why it matters here</dt><dd>Many exercise oncology trials are small <a class="cite" href="#r9">[9]</a>, and prognostic factors such as treatment phase strongly affect outcomes. Chance imbalance is a real risk, and so is guessing allocations in open-label trials.</dd>
 <dt>Landmark evidence</dt><dd>Schulz and Grimes's 2002 <em>Lancet</em> paper explains why simple randomisation can give disparate groups in small trials, and when blocking and stratification help <a class="cite" href="#r10">[10]</a>.</dd>
 <dt>GCP note</dt><dd>ICH E6(R3), in effect since July 2025, expects trial processes such as randomisation and blinding to be designed in from the start and proportionate to risk <a class="cite" href="#r12">[12]</a>. ICH E9 sets out the statistical principles behind randomisation and stratification <a class="cite" href="#r13">[13]</a>. Both were written for medicines, but their principles are the expected standard for exercise trials too.</dd>
 </dl>
 </section>
+
+<div class="b-box b-caveat" role="note" aria-label="More on randomisation and allocation concealment">
+<span class="b-label">More on randomisation and allocation concealment</span>
+<p>Future posts on the BEACON Blog will explore randomisation and allocation concealment in greater depth, including simple, block, stratified, stratified block and minimisation methods, and practical ways to keep each allocation hidden until a participant is enrolled.</p>
+</div>
 
 ## B is for blinding: who knows, and does it matter?
 
@@ -245,13 +254,11 @@ You can't hide from someone that they are exercising, and the staff delivering t
 
 Even when participants and exercise staff know the allocation, others in the trial can usually be kept blind to it. Outcome assessors who work separately from the exercise team, data managers and the trial statistician can all be blinded. When full blinding isn't possible, ICH E9 recommends that assessments are made by staff who aren't involved in delivering the intervention and who remain unaware of the allocation <a class="cite" href="#r13">[13]</a>.
 
-A few simple steps make this work in practice. Participants can be asked not to mention their group at assessments, the data can be analysed with coded group labels, and the statistical analysis plan can be finalised before the blind is broken <a class="cite" href="#r13">[13]</a>. This matters because knowing the allocation can nudge a borderline measurement or an analysis choice, and a systematic review of trials that used both blinded and non-blinded assessors found that non-blinded assessors exaggerated effect sizes on subjective measurement scales by 68% on average, although the estimate was imprecise <a class="cite" href="#r14">[14]</a>.
+A few simple steps make this work in practice. Participants can be asked not to mention their group at assessments, the data can be analysed with coded group labels, and the statistical analysis plan can be finalised before the blind is broken <a class="cite" href="#r13">[13]</a>. This matters because knowing the allocation can influence how a borderline measurement is recorded or how the data are analysed, and a systematic review of trials that used both blinded and non-blinded assessors found that non-blinded assessors exaggerated effect sizes on subjective measurement scales by 68% on average, although the estimate was imprecise <a class="cite" href="#r14">[14]</a>.
 
 It helps to separate two kinds of outcome. Subjective outcomes, sometimes called soft endpoints, such as fatigue, pain and quality of life, rely on someone's judgement, usually the participant's own. Objective outcomes, or hard endpoints, such as hospital admissions or survival, depend far less on anyone's judgement, and performance tests such as peak oxygen uptake or strength sit in between, because they are measured objectively but still depend on effort.
 
-Subjective outcomes often capture what matters most to people with cancer, and they have an important place in exercise trials. However, they are more open to bias, especially when participants or assessors know the allocation. This is why blinding matters most for subjective outcomes.
-
-Self-reported outcomes are the hardest to protect. A participant who knows they had the exercise intervention, and expects it to help, is also the person filling in the questionnaire. In a systematic review of 71 randomised trials of exercise and pain in people with cancer, all pain measures were self-reported, and measurement of the outcome was a risk-of-bias concern in 53% of papers <a class="cite" href="#r15">[15]</a>.
+Subjective outcomes often capture what matters most to people with cancer, and they have an important place in exercise trials. They are, though, more susceptible to bias, particularly when self-reported, because a participant who knows they had the exercise intervention, and expects it to help, is also the person filling in the questionnaire. In a systematic review of 71 randomised trials of exercise and pain in people with cancer, all pain measures were self-reported, and measurement of the outcome was a risk-of-bias concern in 53% of papers <a class="cite" href="#r15">[15]</a>. This is why blinding matters most for subjective outcomes.
 
 <section class="b-box" aria-labelledby="ds1">
 <span class="b-label">What would you do?</span>
@@ -261,13 +268,25 @@ Self-reported outcomes are the hardest to protect. A participant who knows they 
 <details><summary>Option 2, an objective outcome. Peak oxygen uptake on a cycle test</summary><div><strong>What this means.</strong> The blinded assessor now protects far more, because the result depends less on anyone's judgement. Some bias remains, because a maximal test depends on effort and motivation may differ between groups, so pre-specified criteria for a maximal test help. The trade-off is relevance, as fitness is important but a step removed from how people feel day to day. There is no perfect answer, only a choice to justify openly in the protocol.</div></details>
 </section>
 
+<div class="b-box b-caveat" role="note" aria-label="More on blinding">
+<span class="b-label">More on blinding</span>
+<p>A future post on the BEACON Blog will explore blinding in greater depth, including who can be blinded in exercise trials, practical ways to protect the blind, and how to choose and interpret subjective and objective outcomes.</p>
+</div>
+
 ## S is for sample size: big enough to tell?
 
-Picture two trials that both find 10% of the exercise group and 20% of the control group have an outcome event. One has 20 participants, the other 2,000. The effect is identical, but the small trial's confidence interval fits both a large benefit and no effect. (These two trials are illustrative.)
+Picture two illustrative trials of exercise during chemotherapy, each recording how many participants need a reduction in their chemotherapy dose. Both find this happens to 10% of the exercise group and 20% of the control group. One trial has 60 participants, and the other has 600.
 
-Small trials are common in our field. In one systematic review, the median randomised trial of physical activity and pain in people with cancer had 60 participants <a class="cite" href="#r9">[9]</a>. As Altman and Bland put it, a non-significant result usually shows an absence of evidence of a difference, not evidence of no difference <a class="cite" href="#r16">[16]</a>.
+The effect is identical, but the smaller trial's 95% confidence interval runs from a 28-point reduction to an 8-point increase, while the larger trial's runs from 16 to 4 points of reduction. Only the larger trial rules out no effect. If the smaller trial were reported as finding no difference, it would be worth remembering that **a non-significant result usually shows an absence of evidence of a difference, not evidence of no difference** <a class="cite" href="#r16">[16]</a>.
 
-Small trials still have a job as pilot and feasibility studies. The CONSORT extension for these trials asks authors to report prespecified criteria for deciding whether and how to proceed <a class="cite" href="#r17">[17]</a>. For a definitive trial, the fix comes before recruitment: a sample size based on the smallest difference that matters to people affected by cancer, the expected variation and the expected drop-out.
+Small trials have a clear role as pilot and feasibility trials, and the CONSORT extension for these trials asks authors to report prespecified criteria for deciding whether and how to proceed <a class="cite" href="#r17">[17]</a>. One might argue, though, that exercise oncology now has plenty of pilot and feasibility work, and what it needs most are larger, well-designed confirmatory trials on outcomes that matter to people with cancer.
+
+For a definitive trial, the sample size should be set before recruitment. The calculation rests on a target difference that at least one key stakeholder group, ideally including people with cancer, would consider important, together with the expected variation in the outcome and the chosen significance level and power, usually 5% and 80% or 90% <a class="cite" href="#r18">[18]</a>. An allowance for missing outcome data or drop-out is then built in, and it is prudent to check how sensitive the number is to these assumptions <a class="cite" href="#r18">[18]</a>. The approach and assumptions should be set out in the protocol and reported in full in the results paper <a class="cite" href="#r18">[18]</a>.
+
+<div class="b-box b-caveat" role="note" aria-label="More on sample size">
+<span class="b-label">More on sample size</span>
+<p>A future post on the BEACON Blog will explore sample size in greater depth, including how to choose the smallest difference that matters, allow for drop-out, and use pilot and feasibility trials well.</p>
+</div>
 
 Now put your CRABS to the test.
 
@@ -283,32 +302,39 @@ Now put your CRABS to the test.
 <p class="b-note">This scenario is illustrative and does not describe a real trial.</p>
 </section>
 
-## Evidence in action: how often are the CRABS missing?
+## Evidence in action: which CRABS make it into the report?
 
-Plinsinga and colleagues assessed 74 papers from 71 randomised trials of exercise and pain in people with cancer, using the RoB 2 risk-of-bias tool <a class="cite" href="#r15">[15]</a>. Just over half (52%) were at high risk of bias, and only 11 (15%) at low risk. The domains of most concern were selection of the reported result (57%) and measurement of the outcome (53%) <a class="cite" href="#r15">[15]</a>.
+So how do the CRABS look in real trials? I picked six published randomised trials of exercise for people with breast cancer, all measuring cardiorespiratory fitness and all free to read <a class="cite" href="#r19">[19]</a><a class="cite" href="#r20">[20]</a><a class="cite" href="#r21">[21]</a><a class="cite" href="#r22">[22]</a><a class="cite" href="#r23">[23]</a><a class="cite" href="#r24">[24]</a>, and went looking for each CRABS item in their reports. It's worth remembering that this tells us what was reported, which isn't always the same as what was done.
 
-This is one outcome in one review, but many of these concerns trace back to design decisions. More trials designed the same way wouldn't change the picture; better-designed ones would.
+Every trial had a concurrent control group, and five of the six explained how their random sequence was generated and how they worked out their sample size. Allocation concealment and assessor blinding were reported less often, by three and two trials respectively, even though fitness tests are well suited to blinded assessors. Use Figure 4 to see how each item fared.
+
+<figure class="b-sim" data-crabs aria-labelledby="cr-cap">
+<span class="b-label">Try it</span>
+<h3>Which CRABS made it into the report?</h3>
+<p class="b-note">Choose one of the CRABS to see how many of the six trials reported it.</p>
+<div class="sim-presets" role="group" aria-label="Choose a CRAB">
+<button type="button" data-k="c" aria-pressed="true"><strong>C</strong> Control</button><button type="button" data-k="r" aria-pressed="false"><strong>R</strong> Randomisation</button><button type="button" data-k="a" aria-pressed="false"><strong>A</strong> Allocation concealment</button><button type="button" data-k="b" aria-pressed="false"><strong>B</strong> Blinding</button><button type="button" data-k="s" aria-pressed="false"><strong>S</strong> Sample size</button>
+</div>
+<div class="sim-out" aria-live="polite">
+<div class="cr-panel" data-p="c"><p class="cr-count"><strong>C</strong> · Concurrent control group: <strong>6 of 6</strong> trials</p><div class="cr-dots" role="img" aria-label="6 of 6 trials"><i class="cr-dot on"></i><i class="cr-dot on"></i><i class="cr-dot on"></i><i class="cr-dot on"></i><i class="cr-dot on"></i><i class="cr-dot on"></i></div><p class="cr-what"><strong>How each trial was scored.</strong> A trial counted if it compared exercise with a group recruited and followed over the same period, such as usual care or habitual activity.</p><p class="cr-ex"><strong>Clear reporting looked like this.</strong> One trial also offered the supervised programme to the control group once the trial ended, which can make a usual-activity control more acceptable to take part in <a class="cite" href="#r22">[22]</a>.</p></div>
+<div class="cr-panel" data-p="r"><p class="cr-count"><strong>R</strong> · Random sequence generation: <strong>5 of 6</strong> trials</p><div class="cr-dots" role="img" aria-label="5 of 6 trials"><i class="cr-dot on"></i><i class="cr-dot on"></i><i class="cr-dot on"></i><i class="cr-dot on"></i><i class="cr-dot on"></i><i class="cr-dot"></i></div><p class="cr-what"><strong>How each trial was scored.</strong> A trial counted if its results paper said how the random sequence was produced, for example by computer, not just that participants were "randomised". Links to RoB 2 Domain 1, bias arising from the randomisation process <a class="cite" href="#r25">[25]</a>.</p><p class="cr-ex"><strong>Clear reporting looked like this.</strong> One trial used a computer-generated sequence, stratified by age group and endocrine therapy <a class="cite" href="#r22">[22]</a>.</p></div>
+<div class="cr-panel" data-p="a"><p class="cr-count"><strong>A</strong> · Allocation concealment: <strong>3 of 6</strong> trials</p><div class="cr-dots" role="img" aria-label="3 of 6 trials"><i class="cr-dot on"></i><i class="cr-dot on"></i><i class="cr-dot on"></i><i class="cr-dot"></i><i class="cr-dot"></i><i class="cr-dot"></i></div><p class="cr-what"><strong>How each trial was scored.</strong> A trial counted if its results paper said how the sequence was kept hidden until each participant was enrolled and assigned. Links to RoB 2 Domain 1.</p><p class="cr-ex"><strong>Clear reporting looked like this.</strong> In one trial, a person independent of the research team generated the codes, which were kept in sequentially numbered, sealed envelopes <a class="cite" href="#r23">[23]</a>.</p></div>
+<div class="cr-panel" data-p="b"><p class="cr-count"><strong>B</strong> · Blinded outcome assessors: <strong>2 of 6</strong> trials</p><div class="cr-dots" role="img" aria-label="2 of 6 trials"><i class="cr-dot on"></i><i class="cr-dot on"></i><i class="cr-dot"></i><i class="cr-dot"></i><i class="cr-dot"></i><i class="cr-dot"></i></div><p class="cr-what"><strong>How each trial was scored.</strong> A trial counted if its results paper said that the people running the fitness tests were unaware of each participant's group. Links to RoB 2 Domain 4, bias in measurement of the outcome.</p><p class="cr-ex"><strong>Clear reporting looked like this.</strong> One trial reported that the exercise physiologists conducting the baseline and 12-week assessments were blinded <a class="cite" href="#r19">[19]</a>. Another stated openly that its assessors were not masked, which is far more useful to readers than saying nothing <a class="cite" href="#r20">[20]</a>.</p></div>
+<div class="cr-panel" data-p="s"><p class="cr-count"><strong>S</strong> · Sample size: <strong>5 of 6</strong> trials</p><div class="cr-dots" role="img" aria-label="5 of 6 trials"><i class="cr-dot on"></i><i class="cr-dot on"></i><i class="cr-dot on"></i><i class="cr-dot on"></i><i class="cr-dot on"></i><i class="cr-dot"></i></div><p class="cr-what"><strong>How each trial was scored.</strong> A trial counted if its results paper explained how the target sample size was determined, including the assumed effect, power and significance level.</p><p class="cr-ex"><strong>Clear reporting looked like this.</strong> One trial calculated that 65 participants per group were needed and aimed to recruit 80 per group to allow for 20% attrition <a class="cite" href="#r20">[20]</a>.</p></div>
+</div>
+<figcaption id="cr-cap"><strong>Figure 4.</strong> CRABS reporting check in six open-access randomised trials of exercise in people with breast cancer that measured cardiorespiratory fitness <a class="cite" href="#r19">[19]</a><a class="cite" href="#r20">[20]</a><a class="cite" href="#r21">[21]</a><a class="cite" href="#r22">[22]</a><a class="cite" href="#r23">[23]</a><a class="cite" href="#r24">[24]</a>, assessed for this post from the published reports. Original interactive by Edward N. Stanhope for the BEACON Blog.</figcaption>
+</figure>
+
+The pattern is a familiar one, and wider reviews point the same way. Across 71 trials of exercise and pain in people with cancer, just over half were at high risk of bias, with measurement of the outcome among the main concerns <a class="cite" href="#r15">[15]</a>.
 
 <section class="b-box" aria-labelledby="gp2">
 <span class="b-label">Good practice / poor practice</span>
 <h3 id="gp2">Describing how chance, not choice, formed the groups</h3>
 <div class="b-compare">
 <div class="b-card poor"><h4>✗ Poor practice</h4><p>Illustrative example: "Participants were randomised to exercise or usual care." Nothing says how the sequence was generated, who held it, or who was blinded. Readers can't tell whether the CRABS were in place, and a risk-of-bias review has to rate it as uncertain at best.</p></div>
-<div class="b-card good"><h4>✓ Good practice</h4><p>The PACT trial of exercise during breast cancer treatment reported concealed, computer-generated 1:1 randomisation, stratified by age, adjuvant treatment, use of a tissue expander and hospital. Participants couldn't be blinded, so outcomes were assessed by researchers not involved with them <a class="cite" href="#r18">[18]</a>. CONSORT 2025 asks every trial to report the concealment mechanism and who was blinded <a class="cite" href="#r19">[19]</a>.</p></div>
+<div class="b-card good"><h4>✓ Good practice</h4><p>The PACT trial of exercise during breast cancer treatment reported concealed, computer-generated 1:1 randomisation, stratified by age, adjuvant treatment, use of a tissue expander and hospital. Participants couldn't be blinded, so outcomes were assessed by researchers not involved with them <a class="cite" href="#r26">[26]</a>. CONSORT 2025 asks every trial to report the concealment mechanism and who was blinded <a class="cite" href="#r27">[27]</a>.</p></div>
 </div>
 </section>
-
-## Beyond the crabs: run it as fairly as you designed it
-
-Having all five CRABS gives a fair start. Keeping the trial fair takes three more habits.
-
-**Analyse people in the groups they were randomised to.** Intention-to-treat analysis protects the balance randomisation created; an "adherers only" analysis can't. In a landmark survey of 1997 trials in four major journals, only 48% of reports mentioned intention to treat, and three-quarters of those had missing primary outcome data, generally handled inadequately <a class="cite" href="#r20">[20]</a>.
-
-**Report what people actually did.** In a review of 107 exercise RCTs in cancers other than breast and prostate, only 32% applied progression, and only 7% fully reported adherence to the frequency, intensity, time and type (FITT) prescription <a class="cite" href="#r21">[21]</a>. The 16-item CERT checklist sets out what to report <a class="cite" href="#r22">[22]</a>.
-
-**Treat safety as part of the fair test.** In a review of 129 controlled trials (12,044 participants) during systemic anticancer treatment, serious adverse events were more common with exercise in the 10 trials that reported them (risk ratio 1.87, 95% CI 1.47 to 2.39), with very low certainty <a class="cite" href="#r23">[23]</a>. That doesn't show exercise causes serious harm, only that we can't yet be confident either way. Define harms in the protocol and record them the same way in both arms, as ICH E6(R3) expects <a class="cite" href="#r12">[12]</a>.
-
-Finally, know your question: whether exercise *can* work under ideal conditions (explanatory) or *does* work in routine care (pragmatic). PRECIS-2 helps teams place a trial on nine domains between the two <a class="cite" href="#r24">[24]</a>.
 
 <section class="b-box" aria-labelledby="kc1">
 <span class="b-label">Check your understanding</span>
@@ -329,46 +355,49 @@ Finally, know your question: whether exercise *can* work under ideal conditions 
 
 ## What this means in practice
 
-- **If you design trials:** go through the five CRABS before you write the protocol. Choose a control that answers your question and measure activity in both arms, generate and conceal the sequence independently, stratify on a few key factors, blind everyone you can, and base the sample size on a difference that matters.
+- **If you design trials:** go through the five CRABS before you write the trial protocol. Choose a control that answers your question and measure activity in both arms, generate and conceal the sequence independently, stratify on a few key prognostic factors, blind everyone you can, and base the sample size on a difference that matters.
 - **If you read or review trials:** look for each of the CRABS in the methods, then check the analysis, adherence and harms.
-- **If you are a clinician or exercise professional:** a striking result from a small, open-label trial with self-reported outcomes is a promising signal, not settled evidence.
-- **If you are affected by cancer:** when you see a headline about exercise, it's reasonable to ask "compared with what?". You can also help shape these decisions, from which outcomes matter most to what a fair comparison group would be.
+- **If you are a clinician or exercise professional:** treat a striking result from a small, open-label trial with self-reported outcomes as a promising signal rather than settled evidence, and interpret it with caution until larger, well-designed trials confirm it.
+- **If you are affected by cancer:** when you see a headline about exercise, it's reasonable to ask "compared with what?". You can also help shape these decisions, from which outcomes matter most to what a fair comparison group might look like.
 
 ## References
 
 1. <span id="r1"></span>Kampshoff CS, Chinapaw MJM, Brug J, Twisk JWR, Schep G, Nijziel MR, et al. Randomized controlled trial of the effects of high intensity and low-to-moderate intensity exercise on physical fitness and fatigue in cancer survivors: results of the Resistance and Endurance exercise After ChemoTherapy (REACT) study. *BMC Med*. 2015;13:275. [doi:10.1186/s12916-015-0513-2](https://doi.org/10.1186/s12916-015-0513-2) 🔓 Open access
 2. <span id="r2"></span>International Council for Harmonisation. ICH E10 Choice of control group and related issues in clinical trials (CPMP/ICH/364/96). Step 4, July 2000; effective 1 January 2001. [European Medicines Agency](https://www.ema.europa.eu/en/ich-e10-choice-control-group-clinical-trials) 🔓 Open access
 3. <span id="r3"></span>Mustian KM, Alfano CM, Heckler C, Kleckner AS, Kleckner IR, Leach CR, et al. Comparison of pharmaceutical, psychological, and exercise treatments for cancer-related fatigue: a meta-analysis. *JAMA Oncol*. 2017;3(7):961-8. [doi:10.1001/jamaoncol.2016.6914](https://doi.org/10.1001/jamaoncol.2016.6914) 🔒 Subscription
-4. <span id="r4"></span>van Vulpen JK, Sweegers MG, Peeters PHM, Courneya KS, Newton RU, Aaronson NK, et al. Moderators of exercise effects on cancer-related fatigue: a meta-analysis of individual patient data. *Med Sci Sports Exerc*. 2020;52(2):303-14. [doi:10.1249/MSS.0000000000002154](https://doi.org/10.1249/MSS.0000000000002154) 🔓 Free author manuscript: [PMC6962544](https://pmc.ncbi.nlm.nih.gov/articles/PMC6962544)
+4. <span id="r4"></span>van Vulpen JK, Sweegers MG, Peeters PHM, Courneya KS, Newton RU, Aaronson NK, et al. Moderators of exercise effects on cancer-related fatigue: a meta-analysis of individual patient data. *Med Sci Sports Exerc*. 2020;52(2):303-14. [doi:10.1249/MSS.0000000000002154](https://doi.org/10.1249/MSS.0000000000002154) 🔓 Open access (author manuscript): [PMC6962544](https://pmc.ncbi.nlm.nih.gov/articles/PMC6962544)
 5. <span id="r5"></span>Steins Bisschop CN, Courneya KS, Velthuis MJ, Monninkhof EM, Jones LW, Friedenreich C, et al. Control group design, contamination and drop-out in exercise oncology trials: a systematic review. *PLoS One*. 2015;10(3):e0120996. [doi:10.1371/journal.pone.0120996](https://doi.org/10.1371/journal.pone.0120996) 🔓 Open access
-6. <span id="r6"></span>Altman DG, Bland JM. Treatment allocation in controlled trials: why randomise? *BMJ*. 1999;318(7192):1209. [doi:10.1136/bmj.318.7192.1209](https://doi.org/10.1136/bmj.318.7192.1209) 🔓 Free full text: [PMC1115595](https://pmc.ncbi.nlm.nih.gov/articles/PMC1115595)
-7. <span id="r7"></span>Altman DG, Bland JM. How to randomise. *BMJ*. 1999;319(7211):703-4. [doi:10.1136/bmj.319.7211.703](https://doi.org/10.1136/bmj.319.7211.703) 🔓 Free full text: [PMC1116549](https://pmc.ncbi.nlm.nih.gov/articles/PMC1116549)
+6. <span id="r6"></span>Altman DG, Bland JM. Treatment allocation in controlled trials: why randomise? *BMJ*. 1999;318(7192):1209. [doi:10.1136/bmj.318.7192.1209](https://doi.org/10.1136/bmj.318.7192.1209) 🔓 Open access: [PMC1115595](https://pmc.ncbi.nlm.nih.gov/articles/PMC1115595)
+7. <span id="r7"></span>Altman DG, Bland JM. How to randomise. *BMJ*. 1999;319(7211):703-4. [doi:10.1136/bmj.319.7211.703](https://doi.org/10.1136/bmj.319.7211.703) 🔓 Open access: [PMC1116549](https://pmc.ncbi.nlm.nih.gov/articles/PMC1116549)
 8. <span id="r8"></span>Lachin JM. Properties of simple randomization in clinical trials. *Control Clin Trials*. 1988;9(4):312-26. [doi:10.1016/0197-2456(88)90046-3](https://doi.org/10.1016/0197-2456(88)90046-3) 🔒 Subscription
 9. <span id="r9"></span>Peters M, Butson G, Mizrahi D, Denehy L, Lynch BM, Swain CTV. Physical activity and pain in people with cancer: a systematic review and meta-analysis. *Support Care Cancer*. 2024;32(3):145. [doi:10.1007/s00520-024-08343-3](https://doi.org/10.1007/s00520-024-08343-3) 🔓 Open access: [PMC10847204](https://pmc.ncbi.nlm.nih.gov/articles/PMC10847204)
-10. <span id="r10"></span>Schulz KF, Grimes DA. Generation of allocation sequences in randomised trials: chance, not choice. *Lancet*. 2002;359(9305):515-9. [doi:10.1016/S0140-6736(02)07683-3](https://doi.org/10.1016/S0140-6736(02)07683-3) 🔒 Subscription (landmark paper)
-11. <span id="r11"></span>Schulz KF, Chalmers I, Hayes RJ, Altman DG. Empirical evidence of bias: dimensions of methodological quality associated with estimates of treatment effects in controlled trials. *JAMA*. 1995;273(5):408-12. [doi:10.1001/jama.1995.03520290060030](https://doi.org/10.1001/jama.1995.03520290060030) 🔒 Subscription (landmark paper)
+10. <span id="r10"></span>Schulz KF, Grimes DA. Generation of allocation sequences in randomised trials: chance, not choice. *Lancet*. 2002;359(9305):515-9. [doi:10.1016/S0140-6736(02)07683-3](https://doi.org/10.1016/S0140-6736(02)07683-3) 🔒 Subscription
+11. <span id="r11"></span>Schulz KF, Chalmers I, Hayes RJ, Altman DG. Empirical evidence of bias: dimensions of methodological quality associated with estimates of treatment effects in controlled trials. *JAMA*. 1995;273(5):408-12. [doi:10.1001/jama.1995.03520290060030](https://doi.org/10.1001/jama.1995.03520290060030) 🔒 Subscription
 12. <span id="r12"></span>International Council for Harmonisation. ICH E6(R3) Guideline for good clinical practice: principles and Annex 1. Effective 23 July 2025. [European Medicines Agency](https://www.ema.europa.eu/en/scientific-guidelines/ich-e6-good-clinical-practice) 🔓 Open access
 13. <span id="r13"></span>International Council for Harmonisation. ICH E9 Statistical principles for clinical trials (CPMP/ICH/363/96). Effective 1 September 1998. [European Medicines Agency](https://www.ema.europa.eu/en/ich-e9-statistical-principles-clinical-trials-scientific-guideline) 🔓 Open access
-14. <span id="r14"></span>Hróbjartsson A, Thomsen ASS, Emanuelsson F, Tendal B, Hilden J, Boutron I, et al. Observer bias in randomized clinical trials with measurement scale outcomes: a systematic review of trials with both blinded and nonblinded assessors. *CMAJ*. 2013;185(4):E201-11. [doi:10.1503/cmaj.120744](https://doi.org/10.1503/cmaj.120744) 🔓 Free full text: [PMC3589328](https://pmc.ncbi.nlm.nih.gov/articles/PMC3589328)
+14. <span id="r14"></span>Hróbjartsson A, Thomsen ASS, Emanuelsson F, Tendal B, Hilden J, Boutron I, et al. Observer bias in randomized clinical trials with measurement scale outcomes: a systematic review of trials with both blinded and nonblinded assessors. *CMAJ*. 2013;185(4):E201-11. [doi:10.1503/cmaj.120744](https://doi.org/10.1503/cmaj.120744) 🔓 Open access: [PMC3589328](https://pmc.ncbi.nlm.nih.gov/articles/PMC3589328)
 15. <span id="r15"></span>Plinsinga ML, Singh B, Rose GL, Clifford B, Bailey TG, Spence RR, et al. The effect of exercise on pain in people with cancer: a systematic review with meta-analysis. *Sports Med*. 2023;53(9):1737-52. [doi:10.1007/s40279-023-01862-9](https://doi.org/10.1007/s40279-023-01862-9) 🔓 Open access: [PMC10432370](https://pmc.ncbi.nlm.nih.gov/articles/PMC10432370)
-16. <span id="r16"></span>Altman DG, Bland JM. Absence of evidence is not evidence of absence. *BMJ*. 1995;311(7003):485. [doi:10.1136/bmj.311.7003.485](https://doi.org/10.1136/bmj.311.7003.485) 🔓 Free full text: [PMC2550545](https://pmc.ncbi.nlm.nih.gov/articles/PMC2550545)
+16. <span id="r16"></span>Altman DG, Bland JM. Absence of evidence is not evidence of absence. *BMJ*. 1995;311(7003):485. [doi:10.1136/bmj.311.7003.485](https://doi.org/10.1136/bmj.311.7003.485) 🔓 Open access: [PMC2550545](https://pmc.ncbi.nlm.nih.gov/articles/PMC2550545)
 17. <span id="r17"></span>Eldridge SM, Chan CL, Campbell MJ, Bond CM, Hopewell S, Thabane L, et al. CONSORT 2010 statement: extension to randomised pilot and feasibility trials. *BMJ*. 2016;355:i5239. [doi:10.1136/bmj.i5239](https://doi.org/10.1136/bmj.i5239) 🔓 Open access
-18. <span id="r18"></span>Travier N, Velthuis MJ, Steins Bisschop CN, van den Buijs B, Monninkhof EM, Backx F, et al. Effects of an 18-week exercise programme started early during breast cancer treatment: a randomised controlled trial. *BMC Med*. 2015;13:121. [doi:10.1186/s12916-015-0362-z](https://doi.org/10.1186/s12916-015-0362-z) 🔓 Open access
-19. <span id="r19"></span>Hopewell S, Chan AW, Collins GS, Hróbjartsson A, Moher D, Schulz KF, et al. CONSORT 2025 statement: updated guideline for reporting randomised trials. *PLoS Med*. 2025;22(4):e1004587. [doi:10.1371/journal.pmed.1004587](https://doi.org/10.1371/journal.pmed.1004587) 🔓 Open access: [PMC11996237](https://pmc.ncbi.nlm.nih.gov/articles/PMC11996237)
-20. <span id="r20"></span>Hollis S, Campbell F. What is meant by intention to treat analysis? Survey of published randomised controlled trials. *BMJ*. 1999;319(7211):670-4. [doi:10.1136/bmj.319.7211.670](https://doi.org/10.1136/bmj.319.7211.670) 🔓 Free full text: [PMC28218](https://pmc.ncbi.nlm.nih.gov/articles/PMC28218) (landmark paper)
-21. <span id="r21"></span>Bland KA, Neil-Sztramko SE, Zadravec K, Medysky ME, Kong J, Winters-Stone KM, et al. Attention to principles of exercise training: an updated systematic review of randomized controlled trials in cancers other than breast and prostate. *BMC Cancer*. 2021;21:1179. [doi:10.1186/s12885-021-08701-y](https://doi.org/10.1186/s12885-021-08701-y) 🔓 Open access
-22. <span id="r22"></span>Slade SC, Dionne CE, Underwood M, Buchbinder R. Consensus on Exercise Reporting Template (CERT): explanation and elaboration statement. *Br J Sports Med*. 2016;50(23):1428-37. [doi:10.1136/bjsports-2016-096651](https://doi.org/10.1136/bjsports-2016-096651) 🔓 Open access
-23. <span id="r23"></span>Thomsen SN, Lahart IM, Thomsen LM, Fridh MK, Larsen A, Mau-Sørensen M, et al. Harms of exercise training in patients with cancer undergoing systemic treatment: a systematic review and meta-analysis of published and unpublished controlled trials. *EClinicalMedicine*. 2023;59:101937. [doi:10.1016/j.eclinm.2023.101937](https://doi.org/10.1016/j.eclinm.2023.101937) 🔓 Open access
-24. <span id="r24"></span>Loudon K, Treweek S, Sullivan F, Donnan P, Thorpe KE, Zwarenstein M. The PRECIS-2 tool: designing trials that are fit for purpose. *BMJ*. 2015;350:h2147. [doi:10.1136/bmj.h2147](https://doi.org/10.1136/bmj.h2147) 🔓 Open access
+18. <span id="r18"></span>Cook JA, Julious SA, Sones W, Hampson LV, Hewitt C, Berlin JA, et al. DELTA2 guidance on choosing the target difference and undertaking and reporting the sample size calculation for a randomised controlled trial. *BMJ*. 2018;363:k3750. [doi:10.1136/bmj.k3750](https://doi.org/10.1136/bmj.k3750) 🔓 Open access
+19. <span id="r19"></span>Hornsby WE, Douglas PS, West MJ, Kenjale AA, Lane AR, Schwitzer ER, et al. Safety and efficacy of aerobic training in operable breast cancer patients receiving neoadjuvant chemotherapy: a phase II randomized trial. *Acta Oncol*. 2014;53(1):65-74. [doi:10.3109/0284186X.2013.781673](https://doi.org/10.3109/0284186X.2013.781673) 🔓 Open access
+20. <span id="r20"></span>Mijwel S, Backman M, Bolam KA, Olofsson E, Norrbom J, Bergh J, et al. Highly favorable physiological responses to concurrent resistance and high-intensity interval training during chemotherapy: the OptiTrain breast cancer trial. *Breast Cancer Res Treat*. 2018;169(1):93-103. [doi:10.1007/s10549-018-4663-8](https://doi.org/10.1007/s10549-018-4663-8) 🔓 Open access: [PMC5882634](https://pmc.ncbi.nlm.nih.gov/articles/PMC5882634)
+21. <span id="r21"></span>Hooshmand Moghadam B, Golestani F, Bagheri R, Cheraghloo N, Eskandari M, Wong A, et al. The effects of high-intensity interval training vs. moderate-intensity continuous training on inflammatory markers, body composition, and physical fitness in overweight/obese survivors of breast cancer: a randomized controlled clinical trial. *Cancers (Basel)*. 2021;13(17):4386. [doi:10.3390/cancers13174386](https://doi.org/10.3390/cancers13174386) 🔓 Open access
+22. <span id="r22"></span>Koevoets EW, Schagen SB, de Ruiter MB, Geerlings MI, Witlox L, van der Wall E, et al. Effect of physical exercise on cognitive function after chemotherapy in patients with breast cancer: a randomized controlled trial (PAM study). *Breast Cancer Res*. 2022;24:36. [doi:10.1186/s13058-022-01530-2](https://doi.org/10.1186/s13058-022-01530-2) 🔓 Open access
+23. <span id="r23"></span>Isanejad A, Nazari S, Gharib B, Ghanbari Motlagh A. Comparison of the effects of high-intensity interval and moderate-intensity continuous training on inflammatory markers, cardiorespiratory fitness, and quality of life in breast cancer patients. *J Sport Health Sci*. 2023;12(6):674-89. [doi:10.1016/j.jshs.2023.07.001](https://doi.org/10.1016/j.jshs.2023.07.001) 🔓 Open access: [PMC10658315](https://pmc.ncbi.nlm.nih.gov/articles/PMC10658315)
+24. <span id="r24"></span>Díaz-Balboa E, Peña-Gil C, Rodríguez-Romero B, Cuesta-Vargas AI, Lado-Baleato O, Martínez-Monzonís A, et al. Exercise-based cardio-oncology rehabilitation for cardiotoxicity prevention during breast cancer chemotherapy: the ONCORE randomized controlled trial. *Prog Cardiovasc Dis*. 2024;85:74-81. [doi:10.1016/j.pcad.2024.02.002](https://doi.org/10.1016/j.pcad.2024.02.002) 🔓 Open access
+25. <span id="r25"></span>Sterne JAC, Savović J, Page MJ, Elbers RG, Blencowe NS, Boutron I, et al. RoB 2: a revised tool for assessing risk of bias in randomised trials. *BMJ*. 2019;366:l4898. [doi:10.1136/bmj.l4898](https://doi.org/10.1136/bmj.l4898) 🔓 Open access: [White Rose Research Online](https://eprints.whiterose.ac.uk/150579/1/bmj.l4898.full.pdf)
+26. <span id="r26"></span>Travier N, Velthuis MJ, Steins Bisschop CN, van den Buijs B, Monninkhof EM, Backx F, et al. Effects of an 18-week exercise programme started early during breast cancer treatment: a randomised controlled trial. *BMC Med*. 2015;13:121. [doi:10.1186/s12916-015-0362-z](https://doi.org/10.1186/s12916-015-0362-z) 🔓 Open access
+27. <span id="r27"></span>Hopewell S, Chan AW, Collins GS, Hróbjartsson A, Moher D, Schulz KF, et al. CONSORT 2025 statement: updated guideline for reporting randomised trials. *PLoS Med*. 2025;22(4):e1004587. [doi:10.1371/journal.pmed.1004587](https://doi.org/10.1371/journal.pmed.1004587) 🔓 Open access: [PMC11996237](https://pmc.ncbi.nlm.nih.gov/articles/PMC11996237)
 
 🔓 Open access · 🔒 Subscription. Open versions are linked where available.
 
 ## Further reading
 
-- [CONSORT 2025 statement](https://doi.org/10.1371/journal.pmed.1004587): the current checklist for reporting randomised trials, including randomisation, concealment and blinding
-- [Altman and Bland, "Treatment allocation in controlled trials: why randomise?"](https://pmc.ncbi.nlm.nih.gov/articles/PMC1115595): a one-page classic, free to read
-- [PRECIS-2](https://www.precis-2.org/): the online tool for planning where your trial sits between explanatory and pragmatic
-- [EQUATOR Network](https://www.equator-network.org/): reporting guidelines for every stage of research, including SPIRIT, CERT and TIDieR
+- [EQUATOR Network](https://www.equator-network.org/): reporting guidelines for every stage of research, including CONSORT and SPIRIT
+- [SPIRIT 2025 statement](https://doi.org/10.1136/bmj-2024-081477): the updated guideline for what a randomised trial protocol should include, from the control group to the sample size calculation 🔓
+- [RoB 2 from Cochrane](https://methods.cochrane.org/bias/resources/rob-2): the risk-of-bias tool for randomised trials, with links to the full tool and guidance 🔓
+- [ICH E10](https://www.ema.europa.eu/en/ich-e10-choice-control-group-clinical-trials): the international guideline on choosing a control group 🔓
 
 <p class="caution">This post discusses research design and is not individual medical advice. If you are affected by cancer and thinking about starting a new exercise programme, talk to your care team first.</p>
 
@@ -446,6 +475,16 @@ mbtns.forEach(b=>b.addEventListener('click',()=>{method=b.dataset.m;mbtns.forEac
 sim.querySelector('[data-once]').addEventListener('click',once);
 sim.querySelector('[data-many]').addEventListener('click',many);
 once();
+});
+}
+</script>
+<script>
+{
+document.querySelectorAll('[data-crabs]').forEach(f=>{
+const b=[...f.querySelectorAll('[data-k]')],p=[...f.querySelectorAll('[data-p]')];
+const show=k=>{b.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k===k)));p.forEach(x=>{x.hidden=x.dataset.p!==k})};
+b.forEach(x=>x.addEventListener('click',()=>show(x.dataset.k)));
+show('c');
 });
 }
 </script>
